@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORKALINK - Votre partenaire de confiance pour tous vos projets</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES CSS & RESET --- */
+        :root {
+            --bleu-fonce: #1E2D5B;
+            --orange: #F4A261;
+            --blanc: #FFFFFF;
+            --gris-clair: #F5F7FA;
+            --texte-fonce: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--texte-fonce);
+            background-color: var(--blanc);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--blanc);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--orange);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--bleu-fonce);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--orange);
+        }
+
+        .cta-button {
+            background-color: var(--orange);
+            color: var(--blanc) !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #e08e45;
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTION HERO --- */
+        .hero {
+            background-color: var(--bleu-fonce);
+            color: var(--blanc);
+            text-align: center;
+            padding: 120px 20px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Filigrane du logo en arrière-plan du hero */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background-image: url('logo.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            max-width: 900px;
+            margin: 0 auto 20px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #d0d7e5;
+            max-width: 700px;
+        }
+
+        /* --- SECTIONS GÉNÉRALES --- */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            background-color: var(--gris-clair);
+            max-width: 100%;
+        }
+
+        .section-alt > .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--bleu-fonce);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--orange);
+            margin: 15px auto 0;
+        }
+
+        /* --- À PROPOS AVEC LOGO --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-logo-container {
+            text-align: center;
+            padding: 30px;
+            background: var(--blanc);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(30, 45, 91, 0.1);
+            border: 2px solid var(--gris-clair);
+        }
+
+        .about-logo-container img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text strong {
+            color: var(--bleu-fonce);
+        }
+
+        /* --- CARTES & GRILLES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--blanc);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--orange);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            color: var(--bleu-fonce);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* --- INFOS DE CONTACT --- */
+        .contact-info {
+            background-color: var(--blanc);
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info strong {
+            color: var(--bleu-fonce);
+        }
+
+        .contact-info a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* --- FORMULAIRES --- */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--blanc);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--bleu-fonce);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        button[type="submit"] {
+            background-color: var(--bleu-fonce);
+            color: var(--blanc);
+            padding: 14px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--orange);
+            color: var(--bleu-fonce);
+        }
+
+        /* --- PIED DE PAGE --- */
+        footer {
+            background-color: var(--bleu-fonce);
+            color: var(--blanc);
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .footer-logo {
+            height: 50px;
+            width: auto;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+            color: #d0d7e5;
+        }
+
+        footer a {
+            color: var(--orange);
+            text-decoration: none;
+        }
+
+        /* --- DESIGN RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .logo-img {
+                height: 45px;
+            }
+
+            .hero::before {
+                width: 300px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION AVEC LOGO -->
+    <header>
+        <div class="nav-container">
+            <a href="#accueil">
+                <img src="logo.png" alt="WORKALINK - Logo officiel" class="logo-img">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                    <li><a href="#apropos" class="nav-link">À propos</a></li>
+                    <li><a href="#services" class="nav-link">Nos services</a></li>
+                    <li><a href="#projets" class="nav-link">Nos projets</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#devis" class="nav-link cta-button">Demander un devis</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECTION ACCUEIL AVEC LOGO EN FILIGRANE -->
+    <section id="accueil" class="hero">
+        <h1>Votre partenaire de confiance en ressources humaines, construction, logistique et conseil stratégique pour accompagner tous vos projets.</h1>
+        <p>Nous accompagnons les entreprises, les organisations publiques et privées avec des services fiables et de haute qualité à travers le Mali et au-delà.</p>
+        <a href="#devis" class="cta-button" style="text-decoration: none; display: inline-block; margin-top: 10px;">Commencer dès aujourd'hui</a>
+    </section>
+
+    <!-- SECTION À PROPOS AVEC LOGO -->
+    <section id="apropos" class="section">
+        <h2 class="section-title">À propos de WORKALINK</h2>
+        <div class="about-content">
+            <div class="about-logo-container">
+                <img src="logo.png" alt="Logo WORKALINK">
+            </div>
+            <div class="about-text">
+                <p>
+                    WORKALINK est une entreprise multidisciplinaire dédiée à fournir des services professionnels de qualité. Nous accompagnons les entreprises dans leurs projets en leur offrant un soutien complet, des ressources humaines à la logistique, en passant par la construction et le conseil stratégique.
+                </p>
+                <p>
+                    <strong>Notre Mission :</strong> Proposer des solutions professionnelles intégrées qui font gagner du temps à nos clients et favorisent la croissance durable de leurs activités.
+                </p>
+                <p>
+                    <strong>Notre Vision :</strong> Devenir le principal fournisseur de services multidisciplinaires au Mali, reconnu pour son professionnalisme, son énergie et son engagement envers la réussite de ses clients.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION SERVICES -->
+    <section id="services" class="section section-alt">
+        <div class="section-inner">
+            <h2 class="section-title">Nos Services Professionnels</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Ressources Humaines & Management</h3>
+                    <p>Solutions RH complètes : recrutement, formation, gestion de la paie et restructuration organisationnelle pour optimiser votre capital humain.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Construction & Équipements</h3>
+                    <p>Génie civil, construction de bâtiments et location de machines lourdes pour vos projets industriels et commerciaux de toute envergure.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Logistique, Commerce & Services</h3>
+                    <p>Chaîne d'approvisionnement optimisée, entreposage, distribution et services de commerce général pour fluidifier vos opérations.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Conseil Stratégique</h3>
+                    <p>Accompagnement stratégique, planification financière et audits d'efficacité opérationnelle pour faire grandir votre entreprise.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Import - Export</h3>
+                    <p>Facilitation du commerce international, dédouanement et approvisionnement mondial de matériaux et produits.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Hôtellerie & Restauration</h3>
+                    <p>Gestion hôtelière, services de restauration et entretien des installations pour le secteur touristique et événementiel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PROJETS -->
+    <section id="projets" class="section">
+        <h2 class="section-title">Nos Projets Réalisés</h2>
+        <p style="text-align: center; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">Une démonstration de notre expertise et de notre engagement envers l'excellence dans divers secteurs d'activité.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Restructuration RH d'Entreprise</h3>
+                <p>Modernisation réussie du cadre des ressources humaines pour une importante organisation publique à Bamako, avec une amélioration de l'efficacité opérationnelle de 30%.</p>
+            </div>
+            <div class="service-card">
+                <h3>Construction Commerciale</h3>
+                <p>Livraison d'un entrepôt de 5 000 m² dans les délais et le budget impartis, incluant la fourniture complète d'équipements professionnels.</p>
+            </div>
+            <div class="service-card">
+                <h3>Mise en Place Logistique Internationale</h3>
+                <p>Établissement d'une chaîne d'approvisionnement import-export transparente pour un client de commerce régional, réduisant considérablement les temps de transit.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="section section-alt">
+        <div class="section-inner">
+            <h2 class="section-title">Contactez-Nous</h2>
+            <div class="contact-info">
+                <h3 style="color: var(--bleu-fonce); margin-bottom: 20px;">Nos Coordonnées</h3>
+                <p><strong>Adresse :</strong><br>Complexe Sahelia, Voie expresse de Badalabougou, Bamako, Mali</p>
+                <p><strong>Téléphone :</strong><br>+223 76 29 91 85<br>+223 76 53 67 86</p>
+                <p><strong>Site Web :</strong><br><a href="http://www.workalink.net">www.workalink.net</a></p>
+                <p><strong>Horaires d'ouverture :</strong><br>Lundi - Vendredi : 8h00 - 17h00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DEVIS -->
+    <section id="devis" class="section">
+        <h2 class="section-title">Demander un Devis</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Parlez-nous de votre projet, et notre équipe vous reviendra rapidement avec un devis professionnel et personnalisé.</p>
+        
+        <div class="form-container">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Merci ! Votre demande de devis a été soumise avec succès. Nous vous contacterons très bientôt.'); this.reset();">
+                <div class="form-group">
+                    <label for="q-name">Nom complet *</label>
+                    <input type="text" id="q-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="q-company">Entreprise / Organisation</label>
+                    <input type="text" id="q-company" name="company">
+                </div>
+                <div class="form-group">
+                    <label for="q-email">Adresse email *</label>
+                    <input type="email" id="q-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="q-phone">Numéro de téléphone *</label>
+                    <input type="tel" id="q-phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="q-service">Service souhaité *</label>
+                    <select id="q-service" name="service" required>
+                        <option value="">Sélectionnez un service...</option>
+                        <option value="hr">Ressources Humaines & Management</option>
+                        <option value="construction">Construction & Équipements</option>
+                        <option value="logistics">Logistique, Commerce & Services</option>
+                        <option value="consulting">Conseil Stratégique</option>
+                        <option value="import-export">Import - Export</option>
+                        <option value="hospitality">Hôtellerie & Restauration</option>
+                        <option value="other">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="q-details">Détails du projet *</label>
+                    <textarea id="q-details" name="details" rows="5" placeholder="Veuillez décrire vos besoins, délais et toute exigence spécifique." required></textarea>
+                </div>
+                <button type="submit">Soumettre la demande de devis</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE AVEC LOGO -->
+    <footer>
+        <img src="logo.png" alt="WORKALINK" class="footer-logo">
+        <p>&copy; 2026 WORKALINK. Tous droits réservés.</p>
+        <p>Complexe Sahelia, Voie expresse de Badalabougou, Bamako, Mali</p>
+        <p><a href="http://www.workalink.net">www.workalink.net</a> | +223 76 29 91 85 | +223 76 53 67 86</p>
+    </footer>
+
+    <!-- JAVASCRIPT POUR LA NAVIGATION ACTIVE -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
